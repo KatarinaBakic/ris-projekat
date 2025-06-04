@@ -1,0 +1,190 @@
+package model;
+
+import java.io.Serializable;
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.sql.Timestamp;
+import java.util.List;
+
+
+/**
+ * The persistent class for the tourpackages database table.
+ * 
+ */
+@Entity
+@Table(name="tourpackages")
+@NamedQuery(name="Tourpackage.findAll", query="SELECT t FROM Tourpackage t")
+public class Tourpackage implements Serializable {
+	private static final long serialVersionUID = 1L;
+
+	@Id
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	private long id;
+
+	private Timestamp createdAt;
+
+	@Lob
+	private String description;
+
+	private int isDeleted;
+
+	private Float price;
+
+	private String title;
+
+	//bi-directional many-to-one association to Favorite
+	@OneToMany(mappedBy="tourpackage")
+	private List<Favorite> favorites;
+
+	//bi-directional many-to-one association to Packagereview
+	@OneToMany(mappedBy="tourpackage")
+	private List<Packagereview> packagereviews;
+
+	//bi-directional many-to-one association to Tourpackageimage
+	@OneToMany(mappedBy="tourpackage")
+	private List<Tourpackageimage> tourpackageimages;
+
+	//bi-directional many-to-one association to Category
+	@ManyToOne
+	@JoinColumn(name="categoryId")
+	private Category category;
+
+	//bi-directional many-to-one association to User
+	@ManyToOne
+	@JoinColumn(name="userId")
+	private User user;
+
+	public Tourpackage() {
+	}
+
+	public long getId() {
+		return this.id;
+	}
+
+	public void setId(long id) {
+		this.id = id;
+	}
+
+	public Timestamp getCreatedAt() {
+		return this.createdAt;
+	}
+
+	public void setCreatedAt(Timestamp createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public String getDescription() {
+		return this.description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+	public int getIsDeleted() {
+		return this.isDeleted;
+	}
+
+	public void setIsDeleted(int isDeleted) {
+		this.isDeleted = isDeleted;
+	}
+
+	public Float getPrice() {
+		return this.price;
+	}
+
+	public void setPrice(Float price) {
+		this.price = price;
+	}
+
+	public String getTitle() {
+		return this.title;
+	}
+
+	public void setTitle(String title) {
+		this.title = title;
+	}
+
+	public List<Favorite> getFavorites() {
+		return this.favorites;
+	}
+
+	public void setFavorites(List<Favorite> favorites) {
+		this.favorites = favorites;
+	}
+
+	public Favorite addFavorite(Favorite favorite) {
+		getFavorites().add(favorite);
+		favorite.setTourpackage(this);
+
+		return favorite;
+	}
+
+	public Favorite removeFavorite(Favorite favorite) {
+		getFavorites().remove(favorite);
+		favorite.setTourpackage(null);
+
+		return favorite;
+	}
+
+	public List<Packagereview> getPackagereviews() {
+		return this.packagereviews;
+	}
+
+	public void setPackagereviews(List<Packagereview> packagereviews) {
+		this.packagereviews = packagereviews;
+	}
+
+	public Packagereview addPackagereview(Packagereview packagereview) {
+		getPackagereviews().add(packagereview);
+		packagereview.setTourpackage(this);
+
+		return packagereview;
+	}
+
+	public Packagereview removePackagereview(Packagereview packagereview) {
+		getPackagereviews().remove(packagereview);
+		packagereview.setTourpackage(null);
+
+		return packagereview;
+	}
+
+	public List<Tourpackageimage> getTourpackageimages() {
+		return this.tourpackageimages;
+	}
+
+	public void setTourpackageimages(List<Tourpackageimage> tourpackageimages) {
+		this.tourpackageimages = tourpackageimages;
+	}
+
+	public Tourpackageimage addTourpackageimage(Tourpackageimage tourpackageimage) {
+		getTourpackageimages().add(tourpackageimage);
+		tourpackageimage.setTourpackage(this);
+
+		return tourpackageimage;
+	}
+
+	public Tourpackageimage removeTourpackageimage(Tourpackageimage tourpackageimage) {
+		getTourpackageimages().remove(tourpackageimage);
+		tourpackageimage.setTourpackage(null);
+
+		return tourpackageimage;
+	}
+
+	public Category getCategory() {
+		return this.category;
+	}
+
+	public void setCategory(Category category) {
+		this.category = category;
+	}
+
+	public User getUser() {
+		return this.user;
+	}
+
+	public void setUser(User user) {
+		this.user = user;
+	}
+
+}

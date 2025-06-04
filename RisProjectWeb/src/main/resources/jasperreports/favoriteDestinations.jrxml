@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.6.final using JasperReports Library version 6.20.6-5c96b6aa8a39ac1dc6b6bea4b81168e16dd39231  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="favoriteDestinations" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b2c9c292-6cc4-49d0-9664-d13674eef526">
+	<parameter name="userEmail" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="title" class="java.lang.String"/>
+	<field name="description" class="java.lang.String"/>
+	<field name="price" class="java.lang.Float"/>
+	<field name="category.name" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="100" splitType="Stretch">
+			<staticText>
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="100" y="50" width="200" height="50" forecolor="#8A5750" backcolor="#FFFAD9" uuid="e47564b1-2070-4531-bf9a-29dca1717ca2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Omiljene destinacije korisnika :]]></text>
+			</staticText>
+			<textField>
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="280" y="50" width="160" height="50" forecolor="#8A5750" backcolor="#FFFAD9" uuid="49ee0f5c-7aed-426a-91f2-a41d69b7c4d0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{userEmail}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="36" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="60" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="90" y="30" width="100" height="30" backcolor="#FAFAA2" uuid="a7666330-1888-4e2a-9460-25c1a24dcaad">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="251b8686-7a5f-4a3b-bb31-df8d152632f7"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[naziv destinacije]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="190" y="30" width="270" height="30" backcolor="#FAFAA2" uuid="961ae981-9959-4de3-8fdb-2aeadce4a2b1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="767c75c5-97bc-4df1-9e96-d0c7920e25b9"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[opis destinacije]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="460" y="30" width="100" height="30" backcolor="#FAFAA2" uuid="81312029-9152-4a0b-b9a9-e89396995fa3">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ed40fa01-adf5-46cf-b1c1-8f4890fe92a3"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[cena (EUR)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="-10" y="30" width="100" height="30" backcolor="#FAFAA2" uuid="9d781dc6-3829-45e0-8424-6a3b73cc75db">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="37144911-2aaf-4305-bf20-f535a321c29b"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="1.0" lineStyle="Solid"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[kategorija]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="70" splitType="Stretch">
+			<textField>
+				<reportElement x="90" y="0" width="100" height="70" uuid="c70c3de0-04c4-42df-bc32-74ace78c5293">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="251b8686-7a5f-4a3b-bb31-df8d152632f7"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{title}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="190" y="0" width="270" height="70" uuid="24839843-2dbc-4249-ac74-8a8cf7f98579">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="767c75c5-97bc-4df1-9e96-d0c7920e25b9"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{description}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="460" y="0" width="100" height="70" uuid="12a34d9c-9445-46db-8e05-083a9ac3dadb">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ed40fa01-adf5-46cf-b1c1-8f4890fe92a3"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{price}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="-10" y="0" width="100" height="70" uuid="089dfc13-1b51-4f55-8ac9-62868458077f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="37144911-2aaf-4305-bf20-f535a321c29b"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{category.name}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch">
+			<textField>
+				<reportElement x="230" y="24" width="100" height="30" uuid="1ab86aea-817c-43d2-b144-c8e2d3f2a8df"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="49" splitType="Stretch"/>
+	</summary>
+</jasperReport>

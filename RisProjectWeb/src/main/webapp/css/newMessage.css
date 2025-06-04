@@ -1,0 +1,36 @@
+/* Dodatni razmaci i stilovi */
+body {
+	background-color: #f9f9f9;
+}
+
+.card {
+	border-radius: 15px; /* Zaobljene ivice */
+	overflow: hidden; /* Da se sadržaj pravilno prikazuje */
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Senka */
+}
+
+.card-header {
+	font-size: 1.5rem;
+	padding: 20px; /* Veći razmak */
+}
+
+.form-group {
+	margin-bottom: 25px; /* Više razmaka između polja */
+}
+
+.btn {
+	border-radius: 20px; /* Dugmad zaobljena */
+	padding: 10px 20px;
+}
+
+textarea {
+	resize: none; /* Onemogućava promenu veličine */
+}
+
+.navbar {
+	margin-bottom: 40px; /* Razmak ispod navigacije */
+}
+
+.container {
+	max-width: 700px; /* Ograničenje širine kontejnera */
+}

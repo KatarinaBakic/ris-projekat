@@ -1,0 +1,132 @@
+/* Kontejner za kartice */
+.category-container {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	/* 3 kolone po redu */
+	gap: 20px; /* Razmak između kartica */
+	padding: 20px;
+	background-color: #f9f9f9;
+}
+
+/* Stil za svaku karticu */
+.category-card {
+	background: #fff; /* Bela pozadina */
+	border-radius: 10px; /* Zaobljeni uglovi */
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Blagi senka */
+	padding: 20px;
+	text-align: center; /* Centriran tekst */
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	/* Animacija na hover */
+}
+
+/* Hover efekat */
+.category-card:hover {
+	transform: translateY(-5px); /* Malo podizanje */
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Jača senka */
+}
+
+/* Naslov */
+.category-card h2 {
+	font-size: 1.5rem;
+	margin-bottom: 10px;
+	color: #333;
+}
+
+/* Opis */
+.category-card p {
+	font-size: 1rem;
+	color: #666;
+	margin-bottom: 15px;
+}
+
+/* Dugme za detalje */
+.view-button {
+	display: inline-block;
+	padding: 10px 20px;
+	background-color: #007bff; /* Plava boja */
+	color: #fff;
+	text-decoration: none;
+	border-radius: 5px;
+	font-weight: bold;
+	transition: background-color 0.3s ease;
+}
+
+/* Hover za dugme */
+.view-button:hover {
+	background-color: #0056b3; /* Tamnija plava na hover */
+}
+
+.category-image {
+	width: 100%;
+	height: auto;
+	border-top-left-radius: 10px;
+	border-top-right-radius: 10px;
+}
+
+@media ( max-width : 768px) {
+	.category-container {
+		grid-template-columns: 1fr; /* Jedna kartica po redu */
+	}
+}
+/* Glavni container za kategorije */
+.categories-container {
+	display: grid; /* Koristimo grid layout za prikaz kartica */
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	/* Po tri kartice u redu */
+	gap: 20px; /* Razmak između kartica */
+	padding: 20px;
+}
+
+/* Stil za pojedinačne kartice */
+.category-card {
+	background-color: #ffffff;
+	border-radius: 10px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+	overflow: hidden; /* Sprečava izlazak sadržaja izvan kartice */
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+	transform: translateY(-10px); /* Animacija pri hoveru */
+	box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Stil za slike unutar kartice */
+.category-image {
+	width: 100%; /* Širina slike se prilagođava širini kartice */
+	height: 200px; /* Fiksna visina slike */
+	object-fit: cover;
+	/* Slika se prilagođava dimenzijama bez iskrivljenja */
+}
+
+/* Stil za tekstualni sadržaj */
+.card-content {
+	padding: 5px;
+	text-align: left;
+}
+
+.card-content h2 {
+	font-size: 1.5rem;
+	margin: 10px 0;
+	color: #333333;
+}
+
+.card-content p {
+	font-size: 1rem;
+	color: #666666;
+	margin-bottom: 15px;
+}
+
+.view-button {
+	display: inline-block;
+	padding: 10px 20px;
+	color: #ffffff;
+	background-color: #007bff;
+	text-decoration: none;
+	border-radius: 5px;
+	transition: background-color 0.3s ease;
+}
+
+.view-button:hover {
+	background-color: #0056b3;
+}
