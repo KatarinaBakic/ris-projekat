@@ -31,102 +31,102 @@ public class ReportService {
 
 	@Autowired
 	PackageReviewService prs;
-	
+
 	@Autowired
 	FavoriteService fs;
-	
+
 	@Autowired
 	UserRepository ur;
-	
+
 	@Autowired
 	TourPackageRepository tpr;
-	
+
 	@Autowired
 	CategoryRepository cr;
-	
-	public byte[] createReportForReviews(Long idCategory) throws JRException, IOException, EmptyReportException {
-		
-		System.out.println("KAtegorija" + idCategory);
-		
-		if(prs.findByCategory(idCategory).size() == 0) {
-			throw new EmptyReportException("Izvestaj sa recenzijama je prazan, nema recenzija za izabrane destinacije. Molim Vas vratite se nazad.");
+
+	public JasperPrint createReportForReviews(Long idCategory) throws JRException, IOException, EmptyReportException {
+
+		if (prs.findByCategory(idCategory).isEmpty()) {
+			throw new EmptyReportException(
+					"Izvestaj sa recenzijama je prazan, nema recenzija za izabrane destinacije. Molim Vas vratite se nazad.");
 		}
-		
-		//dodati upit
+
 		JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(prs.findByCategory(idCategory));
 		InputStream inputStream = this.getClass().getResourceAsStream("/jasperreports/reviewReports_2.jrxml");
-		
+
 		JasperReport jasperReport = JasperCompileManager.compileReport(inputStream);
-		
+
 		Map<String, Object> parameters = new HashMap<String, Object>();
 		parameters.put("dateCreate", LocalDate.now());
-		
+
 		JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, dataSource);
-		
+
 		inputStream.close();
-		
-		return JasperExportManager.exportReportToPdf(jasperPrint);
+
+		return jasperPrint;
 	}
 
-	public byte[] createFavoriteDestinationsReport(Long idCategory, Long userId) throws JRException, IOException, EmptyReportException {
-		
-		if(ur.findById(userId).isEmpty()) {
+	public JasperPrint createFavoriteDestinationsReport(Long idCategory, Long userId)
+			throws JRException, IOException, EmptyReportException {
+
+		if (ur.findById(userId).isEmpty()) {
 			return null;
 		}
-		
+
 		User user = ur.findById(userId).get();
 		List<Tourpackage> favorites = null;
-		
-		if(idCategory != -1) {
-			favorites = fs.findFavoritesTourpackagesByUserAndCategoryId( user, idCategory);
+
+		if (idCategory != -1) {
+			favorites = fs.findFavoritesTourpackagesByUserAndCategoryId(user, idCategory);
 		} else {
-			favorites = fs.findFavoritesTourpackagesByUser(user);	
+			favorites = fs.findFavoritesTourpackagesByUser(user);
 		}
-		
-		if(favorites.size() == 0) {
-			throw new EmptyReportException("Izvestaj sa omiljenim destinacijama je prazan, dati korisnik nema izabrane omiljene destinacije. Molim Vas vratite se nazad.");
+
+		if (favorites.size() == 0) {
+			throw new EmptyReportException(
+					"Izvestaj sa omiljenim destinacijama je prazan, dati korisnik nema izabrane omiljene destinacije. Molim Vas vratite se nazad.");
 		}
-		
+
 		JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(favorites);
-		InputStream inputStream   = getClass().getResourceAsStream("/jasperreports/favoriteDestinations.jrxml");
+		InputStream inputStream = getClass().getResourceAsStream("/jasperreports/favoriteDestinations.jrxml");
 		JasperReport jasperReport = JasperCompileManager.compileReport(inputStream);
-		
+
 		Map<String, Object> parameters = new HashMap<>();
 		parameters.put("userEmail", user.getEmail());
-		
-		JasperPrint jasperPrint  = JasperFillManager.fillReport(jasperReport, parameters, dataSource);
-		
+
+		JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, dataSource);
+
 		inputStream.close();
-		return JasperExportManager.exportReportToPdf(jasperPrint);
+		return jasperPrint;
 	}
 
-	public byte[] createTourPackagesDetailsReport(Long idCategory) throws JRException, IOException, EmptyReportException {
-		
+	public JasperPrint createTourPackagesDetailsReport(Long idCategory)
+			throws JRException, IOException, EmptyReportException {
+
 		List<Tourpackage> destinations = null;
-		
-		if(idCategory != -1) {
+
+		if (idCategory != -1) {
 			Category category = cr.findById(idCategory);
 			destinations = tpr.findTourpackagesByCategory(category);
 		} else {
-			destinations = tpr.findAllOrderByCategory();	
+			destinations = tpr.findAllOrderByCategory();
 		}
-		
-		if(destinations.size() == 0) {
-			throw new EmptyReportException("Izvestaj sa destinacijama je prazan, nema ponudjenih destinacija. Molim Vas vratite se nazad.");
+
+		if (destinations.size() == 0) {
+			throw new EmptyReportException(
+					"Izvestaj sa destinacijama je prazan, nema ponudjenih destinacija. Molim Vas vratite se nazad.");
 		}
-		
+
 		JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(destinations);
-		
+
 		InputStream inputStream = getClass().getResourceAsStream("/jasperreports/destinationsReport.jrxml");
 		JasperReport jasperReport = JasperCompileManager.compileReport(inputStream);
-		
+
 		Map<String, Object> parameters = new HashMap<>();
-		//parameters.put("userEmail", user.getEmail());
-		
 		JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, dataSource);
 		inputStream.close();
-		
-		return JasperExportManager.exportReportToPdf(jasperPrint);
+
+		return jasperPrint;
 	}
-	
+
 }

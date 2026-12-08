@@ -20,4 +20,9 @@ public interface PackageReviewRepository extends JpaRepository<Packagereview, Lo
 
 	@Query("Select pr from Packagereview pr where pr.isDeleted = 0 and pr.tourpackage.category =:category order by pr.tourpackage.category.name")
 	List<Packagereview> findByCategory(Category category);
+
+	@Query("SELECT r.tourpackage.id AS packageId, AVG(r.rating) AS avgRating " +
+	           "FROM Packagereview r " +
+	           "GROUP BY r.tourpackage.id")
+	    List<Object[]> findAverageRatingForAllPackages();
 }

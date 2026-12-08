@@ -39,7 +39,7 @@ public class MessageService {
 	public boolean deleteMessageById(Long messageId) {
 		Message message = mr.findById(messageId).get();
 	    if (message != null) {
-	        message.setIsDeleted(-1); // Ili direktno obrišite poruku
+	        message.setIsDeleted(-1); //  brisanje poruke
 	        mr.save(message);
 	        
 	        return true;

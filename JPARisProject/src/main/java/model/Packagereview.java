@@ -7,6 +7,8 @@ import java.time.LocalDateTime;
 
 import org.hibernate.annotations.CreationTimestamp;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 
 /**
  * The persistent class for the packagereviews database table.
@@ -36,11 +38,13 @@ public class Packagereview implements Serializable {
 	//bi-directional many-to-one association to Tourpackage
 	@ManyToOne
 	@JoinColumn(name="tourPackageId")
+	@JsonIgnore
 	private Tourpackage tourpackage;
 
 	//bi-directional many-to-one association to User
 	@ManyToOne
 	@JoinColumn(name="userId")
+	@JsonIgnore
 	private User user;
 
 	public Packagereview() {

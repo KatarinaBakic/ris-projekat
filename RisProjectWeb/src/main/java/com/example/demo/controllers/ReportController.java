@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.example.demo.exceptions.EmptyReportException;
 import com.example.demo.exceptions.ReportException;
 import com.example.demo.service.ReportService;
 
@@ -39,13 +40,12 @@ public class ReportController {
 	public ResponseEntity<?> getIzvestaj(@RequestParam(value = "idCategory", defaultValue="-1") Long idCategory, @PathVariable("userId") Long userId, HttpServletResponse response, Model m){
 		try {
 			
-			byte[] izvestajBytes = rs.createReportForReviews(idCategory);
+			byte[] izvestajBytes = createReportForReviewsPdf(idCategory);
 			HttpHeaders headers = new HttpHeaders();
 			headers.setContentType(MediaType.parseMediaType("application/pdf"));
 			headers.setContentDispositionFormData("attachment", "reviewsForTours.pdf");
 			return ResponseEntity.ok().headers(headers).body(izvestajBytes);
 		}  catch (JRException | IOException e) {
-			// TODO Auto-generated catch block
 			throw new ReportException("Greška prilikom generisanja izveštaja. ", e.getMessage());
 		} 		
 	}
@@ -54,7 +54,7 @@ public class ReportController {
 	public ResponseEntity<?> getFavoriteDestinationsReport(@PathVariable("userId") Long userId, @RequestParam(value = "idCategory", defaultValue = "-1") Long idCategory,  HttpServletResponse response, Model m) {
 		
 		try {
-			byte[] izvestajBytes = rs.createFavoriteDestinationsReport(idCategory, userId);
+			byte[] izvestajBytes = JasperExportManager.exportReportToPdf(rs.createFavoriteDestinationsReport(idCategory, userId));
 			
 			HttpHeaders headers = new HttpHeaders();
 			headers.setContentType(MediaType.parseMediaType("application/pdf"));
@@ -62,27 +62,35 @@ public class ReportController {
 			return ResponseEntity.ok().headers(headers).body(izvestajBytes);
 			
 		} catch (JRException | IOException e) {
-			// TODO Auto-generated catch block
 			throw new ReportException("Greška prilikom generisanja izveštaja. ", e.getMessage());
 		} 	
 		
 	}
 	
 	@GetMapping("tourPackagesDetails/{userId}")
-	public ResponseEntity<?> getTourPackagesDetailsReport(@PathVariable("userId") Long userId, @RequestParam(value = "idCategory", defaultValue = "-1") Long idCategory,  HttpServletResponse response, Model m, BindingResult result) {
+	public ResponseEntity<?> getTourPackagesDetailsReport(@PathVariable("userId") Long userId, @RequestParam(value = "idCategory", defaultValue = "-1") Long idCategory,  HttpServletResponse response, Model m) {
 				
 		try {
-			byte [] izvestajBytes = rs.createTourPackagesDetailsReport(idCategory);
+			byte [] izvestajBytes = createTourPackagesDetailsPdf(idCategory);
 
 			HttpHeaders headers = new HttpHeaders();
 			headers.setContentType(MediaType.parseMediaType("application/pdf"));
 			headers.setContentDispositionFormData("attachment", "destinationsReport.pdf");
 			return ResponseEntity.ok().headers(headers).body(izvestajBytes);
 		} catch (JRException | IOException e) {
-			// TODO Auto-generated catch block
 			throw new ReportException("Greška prilikom generisanja izveštaja. ", e.getMessage());
 		} 	
 		
+	}
+	
+	public byte[] createReportForReviewsPdf(Long idCategory) throws JRException, IOException, EmptyReportException {
+	    JasperPrint jasperPrint = rs.createReportForReviews(idCategory);
+	    return JasperExportManager.exportReportToPdf(jasperPrint);
+	}
+	
+	public byte[] createTourPackagesDetailsPdf(Long idCategory) throws JRException, IOException, EmptyReportException {
+		JasperPrint jasperPrint = rs.createTourPackagesDetailsReport(idCategory);
+		return JasperExportManager.exportReportToPdf(jasperPrint);
 	}
 	
 	@ExceptionHandler(RuntimeException.class)

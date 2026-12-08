@@ -36,7 +36,6 @@ public class FavoriteService {
 		Timestamp timestamp = Timestamp.from(now.toInstant(ZoneOffset.UTC));
 		Favorite existFavorite = fr.findByUserAndTourpackage(user, tpr.findById(destinationId));
 		
-		//provera da li vec postoji zapis, ako postoji -> update delete status i vremena:
 		if(existFavorite != null) {
 			existFavorite.setAddedAt(timestamp);
 			existFavorite.setIsDeleted(existFavorite.getIsDeleted()*(-1));
@@ -55,13 +54,12 @@ public class FavoriteService {
 
 	public List<Tourpackage> findFavoritesTourpackagesByUser(User user) {
 		
-		List<Tourpackage> list = fr.findFavoritesByUser(user);
-		/*
-		for (Tourpackage tourpackage : list) {
-			System.out.println(tourpackage.getTitle() + " " + tourpackage.getPrice() + " " + tourpackage.getCategory().getName());
-		} */
+		List<Tourpackage> list = fr.findFavoritesByUser(user);		
 		
-		return fr.findFavoritesByUser(user);
+		for (Tourpackage tourpackage : list) {
+			System.out.println(tourpackage.getTitle() + " deleted: " + tourpackage.getIsDeleted());
+		}
+		return list;
 	}
 
 	public List<Tourpackage> findFavoritesTourpackagesByUserAndCategoryId(User user, Long categoryId) {

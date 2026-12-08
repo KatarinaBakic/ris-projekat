@@ -14,4 +14,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
 	User findByUsernameAndPassword( @Param("username") String username,@Param("password") String password);
 
 	Optional<User> findById(Long userId);
+
+	User findByEmail(String email);
+
+	User findByUsername(String username);
 }

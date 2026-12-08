@@ -3,6 +3,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 
 <!DOCTYPE html>
 <html>
@@ -13,104 +14,7 @@
 
 
 <style>
-
-/* Skrol za opis destinacije */
-.tour-package-card .card-text {
-	max-height: 120px; /* Postavi maksimalnu visinu za opis */
-	overflow-y: auto; /* Omogućava skrolovanje ako sadržaj pređe visinu */
-	padding-right: 10px;
-	/* Dodaje malo prostora sa desne strane za skrol bar */
-	margin-bottom: 10px; /* Razmak ispod opisa */
-}
-
-/* Jednake visine kartica sa destinacijama */
-.tour-package-card {
-	height: 100%; /* Omogućava karticama da rastu u visinu */
-}
-
-.tour-package-card .card-body {
-	display: flex;
-	flex-direction: column;
-	height: 100%; /* Kartica se isteže da popuni prostor */
-}
-
-.tour-package-card .card-body .card-text {
-	flex-grow: 1; /* Omogućava da opis zauzme preostali prostor */
-}
-/*----------------------------------------------*/
-.favorite-button {
-	background-color: transparent;
-	border: none;
-	padding: 0;
-	margin-left: 10px; /* Razmak između dugmeta i srca */
-	position: relative;
-	font-size: 20px; /* Prilagodite veličinu srca ako je potrebno */
-}
-
-.btn {
-	height: 38px; /* Visina dugmeta */
-}
-
-.btn:hover {
-	background-color: #138496; /* Tamnija nijansa na hover */
-}
-
-<!--
-SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
-	display: none; /* Modal je skriven dok se ne aktivira */
-	position: fixed;
-	z-index: 1;
-	padding-top: 60px;
-	left: 0;
-	top: 0;
-	width: 100%;
-	height: 100%;
-	overflow: auto;
-	background-color: rgba(0, 0, 0, 0.8);
-}
-
-.modal-content {
-	margin: auto;
-	display: block;
-	width: 80%;
-	max-width: 700px;
-}
-
-#caption {
-	text-align: center;
-	color: #ccc;
-	font-size: 20px;
-	padding: 10px 0;
-}
-
-.close {
-	position: absolute;
-	top: 15px;
-	right: 35px;
-	color: #f1f1f1;
-	font-size: 40px;
-	font-weight: bold;
-	cursor: pointer;
-}
-
-.close:hover, .close:focus {
-	color: #bbb;
-	text-decoration: none;
-	cursor: pointer;
-}
-
-.image-container {
-    text-align: center; /* Centriranje sadržaja unutar kontejnera */
-}
-
-.image-thumbnail {
-    display: inline-block; /* Obezbeđuje da se slika ponaša kao inline element za centriranje */
-    max-width: 100%; /* Sprečava preveliku širinu slike */
-    height: auto; /* Automatski prilagođava visinu slike */
-}
-
 </style>
-
 <link rel="stylesheet" type="text/css" href="../css/review.css">
 
 <!-- Uključi jQuery -->
@@ -120,6 +24,10 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
 <script
 	src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
 
+<!-- Font Awesome za ikonice -->
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 <!-- Uključi Bootstrap CSS -->
 <link
 	href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
@@ -128,29 +36,40 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
 <link rel="stylesheet"
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/userPage.css">
 
 
 </head>
 <body>
 	<nav class="navbar navbar-expand-lg navbar-light bg-light">
-		<a class="navbar-brand">Turistički Aranžmani</a>
+		<a class="navbar-brand" href="/risTourist/tours/availableDestinations"><i
+			class="fas fa-map-marked-alt mr-2"></i> Turistički Aranžmani</a>
 		<div class="collapse navbar-collapse">
 			<ul class="navbar-nav ml-auto">
 				<c:if test="${user.role == 'ROLE_ADMIN'}">
 					<!--  li class="nav-item"><a class="nav-link"
 						href="/risTourist/categories/new">Dodaj novu kategoriju</a></li>  -->
 					<li class="nav-item"><a class="nav-link"
-						href="/risTourist/tours/newTourPackage">Dodaj novi aranžman</a></li>
+						href="/risTourist/tours/newTourPackage"> <i
+							class="fa-solid fa-plus"> </i> Dodaj novi aranžman
+					</a></li>
 				</c:if>
 
 				<li class="nav-item"><a class="nav-link"
-					href="/risTourist/message/messages">Poruke</a></li>
+					href="/risTourist/message/messages" style="color: orange;"> <i
+						class="fas fa-inbox mr-1"></i> Poruke
+				</a></li>
 				<li class="nav-item"><a class="nav-link"
-					href="/risTourist/tours/favourites">Omiljene destinacije</a></li>
+					href="/risTourist/tours/favourites" style="color: green;"> <i
+						class="fas fa-heart mr-1"></i>Omiljene destinacije
+				</a></li>
 				<li class="nav-item"><a class="nav-link"
-					href="/risTourist/friend/list">Prijateljstva</a></li>
-				<li class="nav-item"><a class="nav-link" href="/risTourist">Odjavi
-						se</a></li>
+					href="/risTourist/friend/list" style="color: blue;"><i
+						class="fas fa-user-friends mr-1"></i>Prijateljstva</a></li>
+				<li class="nav-item"><a class="nav-link" href="/risTourist"
+					style="color: red;"><i class="fas fa-sign-out-alt mr-1"></i>
+						Odjavi se</a></li>
 			</ul>
 		</div>
 	</nav>
@@ -166,10 +85,12 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
 							<strong>Email: </strong> ${user.email} <br> <strong>Ime:
 							</strong> ${user.firstName} <br> <strong>Prezime: </strong>
 							${user.lastName} <br> <strong>Datum registracije: </strong>
-							${user.createdAt} <br>
+							<fmt:formatDate value="${user.createdAt}"
+								pattern="dd.MM.yyyy HH:mm" />
+							<br>
 						</p>
 						<a href="/risTourist/users/profile?edit=true"
-							class="btn btn-primary">Izmeni profil</a>
+							class="btn btn-outline-primary">Izmeni profil</a>
 
 					</div>
 				</div>
@@ -208,54 +129,43 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
 							<input type="text" id="username" name="username"
 								value="${user.username}" hidden>
 						</div>
-						<button type="submit" class="btn btn-primary">Sačuvaj
+						<button type="submit" class="btn btn-outline-primary">Sačuvaj
 							izmene</button>
 						<a href="/risTourist/users/profile?edit=false"
-							class="btn btn-secondary">Odustani</a>
+							class="btn btn-outline-danger">Odustani</a>
 					</form>
 
 				</c:if>
-				<c:if test="${not empty editedMessage and flag == true}">
-					<div class="alert alert-success">${editedMessage}</div>
+				<c:if test="${not empty message and flag == true}">
+					<div class="alert alert-success">${message}</div>
 				</c:if>
 
 				<!-- Prikazivanje poruke o grešci -->
-				<c:if test="${not empty editedMessage and flag == false}">
-					<div class="alert alert-danger">${editedMessage}</div>
+				<c:if test="${not empty errorMessage and flag == false}">
+					<div class="alert alert-danger">${errorMessage}</div>
 				</c:if>
 				<div class="card mt-4">
 					<div class="card-body">
-						<p>
-							<a
-								href="/risTourist/reports/reportForReviews/${userId}?idCategory=${categoryId}"
-								class="card-text">Preuzmi izvestaj sa recenzijama </a>
-						</p>
-						<p>
-							<a
-								href="/risTourist/reports/favoriteDestinations/${userId}?idCategory=${categoryId}"
-								class="card-text">Preuzmi spisak omiljenih destinacija</a>
-						</p>
-						<p>
-							<a
-								href="/risTourist/reports/tourPackagesDetails/${userId}?idCategory=${categoryId}"
-								class="card-text">Preuzmi spisak svih destinacija </a>
-						</p>
-						<p>
-							<a
-								href="/risTourist/api/email/reportForReviews/${userId}?idCategory=${categoryId}"
-								class="card-text"> Posalji izveštaj sa recenzijama na email</a>
-						</p>
-						<p>
-							<a
-								href="/risTourist/api/email/favoriteDestinations/${userId}?idCategory=${categoryId}"
-								class="card-text"> Posalji spisak omiljenih destinacija na
-								email</a>
-						</p>
-						<p>
-							<a
-								href="/risTourist/api/email/tourPackagesDetails/${userId}?idCategory=${categoryId}"
-								class="card-text"> Posalji spisak svih destinacija na email</a>
-						</p>
+						<i class="fa-solid fa-download"></i></br> <a
+							href="/risTourist/reports/reportForReviews/${userId}?idCategory=${categoryId}"
+							class="card-text" style="color: green;">Izvestaj sa
+							recenzijama </a></br> <a
+							href="/risTourist/reports/favoriteDestinations/${userId}?idCategory=${categoryId}"
+							class="card-text" style="color: green;">Spisak omiljenih
+							destinacija</a></br> <a
+							href="/risTourist/reports/tourPackagesDetails/${userId}?idCategory=${categoryId}"
+							class="card-text" style="color: green;">Spisak svih
+							destinacija </a></br> </br> <i class="fa-solid fa-envelope"> </i></br> <a
+							href="/risTourist/api/email/reportForReviews/${userId}?idCategory=${categoryId}"
+							class="card-text" style="color: purple;"> Posalji izveštaj sa
+							recenzijama</a></br> <a
+							href="/risTourist/api/email/favoriteDestinations/${userId}?idCategory=${categoryId}"
+							class="card-text" style="color: purple;"> Posalji spisak
+							omiljenih destinacija</a></br> <a
+							href="/risTourist/api/email/tourPackagesDetails/${userId}?idCategory=${categoryId}"
+							class="card-text" style="color: purple;"> Posalji spisak svih
+							destinacija</a></br>
+
 					</div>
 				</div>
 			</div>
@@ -277,9 +187,20 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
 							</c:forEach>
 						</select>
 					</div>
-					<button type="submit" class="btn btn-primary mt-2">Filtriraj</button>
+
+
+					<div class="d-flex justify-content-between mt-2">
+						<button type="submit" name="action" value="active"
+							class="btn btn-outline-primary mt-2">Prikaži destinacije</button>
+						<c:if test="${user.role == 'ROLE_ADMIN'}">
+							<button type="submit" name="action" value="deleted"
+								class="btn btn-outline-danger mt-2">Prikazi obrisane
+								destinacije</button>
+						</c:if>
+					</div>
 
 				</form>
+
 
 				<c:if test="${not empty successMessageResponse}">
 					<div class="alert alert-success mt-3">${successMessageResponse}</div>
@@ -288,8 +209,8 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
 				<c:if test="${not empty errorMessageResponse}">
 					<div class="alert alert-danger mt-3">${errorMessageResponse}</div>
 				</c:if>
-				
-				
+
+
 				<!-- Prikaz aranžmana -->
 				<c:if test="${not empty tourPackages}">
 					<div class="row mt-4">
@@ -303,14 +224,17 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
 
 										<!-- Slika -->
 										<div class="image-container">
-											<c:if test="${not empty packageTour.tourpackageimages}">
-												<img src="${packageTour.tourpackageimages[0].imageUrl}"
-													alt="${packageTour.tourpackageimages[0].imageUrl}"
-													class="image-thumbnail"
-													style="max-width: 100%; height: auto; cursor: pointer;"
-													data-toggle="modal" data-target="#imageModal" />
+											<c:if test="${not empty imagesByTourPackage[packageTour.id]}">
+												<img src="${imagesByTourPackage[packageTour.id][0]}"
+													alt="Slika destinacije" class="image-thumbnail" />
 											</c:if>
-										</div></br>
+
+											<c:if test="${empty imagesByTourPackage[packageTour.id]}">
+												<img src="/images/default.jpg" alt="Nema slike"
+													class="image-thumbnail" />
+											</c:if>
+										</div>
+										</br>
 
 										<div id="imageModal" class="modal fade" tabindex="-1"
 											role="dialog">
@@ -338,19 +262,41 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
 											</div>
 										</div>
 
+										<!-- Prosečna ocena -->
+										<c:set var="avg" value="${avgRatings[packageTour.id]}" />
+										<div class="rating mb-2">
+											<c:forEach begin="1" end="5" var="i">
+												<c:choose>
+													<c:when test="${avg != null and i <= avg}">
+														<i class="fa fa-star filled" style="color: gold;"></i>
+													</c:when>
+													<c:otherwise>
+														<i class="fa fa-star" style="color: lightgray;"></i>
+													</c:otherwise>
+												</c:choose>
+											</c:forEach>
+											<c:if test="${avg != null}">
+												<span class="avg-number">(<fmt:formatNumber
+														value="${avg}" type="number" minFractionDigits="1"
+														maxFractionDigits="1" />)
+												</span>
+											</c:if>
+										</div>
+
 										<!-- Opis sa skrolom -->
 										<p class="card-text">${packageTour.description}</p>
 
 										<!-- Cena -->
 										<p>
-											<strong>Cena: </strong>${packageTour.price} EUR
+											<strong>Cena od </strong>${packageTour.price} EUR
 										</p>
 
 										<!-- Dugmad i ocene -->
 										<div class="d-flex align-items-center mb-3">
-											<!-- Dugme "Detalji" -->
-											<a href="javascript:void(0)" class="btn btn-info mr-2"
-												onclick="loadTourPackageDetails(${packageTour.id})">Detalji</a>
+											<!-- Ikonica za detalj -->
+											<a href="javascript:void(0)"
+												onclick="loadTourPackageDetails(${packageTour.id})"> <i
+												class="fa-solid fa-circle-info"></i></a>
 
 											<!-- Forma za dodavanje u omiljene -->
 											<form action="/risTourist/users/addDestinationToFavorites"
@@ -362,44 +308,91 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
 														style="font-size: 20px; ${userFavoriteDestinations.contains(packageTour.id) ? 'color: red;' : 'color: pink;'}"></i>
 												</button>
 											</form>
-										</div>
+											<c:if test="${user.role == 'ROLE_ADMIN'}">
+												<form action="/risTourist/tours/deleteDestination"
+													method="POST" class="ml-auto">
+													<input type="hidden" name="destinationId"
+														value="${packageTour.id}">
 
+													<button type="submit" class="trash-button">
+														<c:choose>
+															<c:when test="${packageTour.isDeleted == 1}">
+																<i class="fa-solid fa-trash-arrow-up"
+																	style="color: green;"></i>
+																<!-- obrisane destinacije -->
+															</c:when>
+															<c:otherwise>
+																<i class="fa-solid fa-trash" style="color: red;"></i>
+																<!-- aktivne destinacije -->
+															</c:otherwise>
+														</c:choose>
+													</button>
+												</form>
+											</c:if>
+
+											<c:if test="${user.role == 'ROLE_ADMIN'}">
+												<button type="button" class="btn btn-link p-0 ml-2"
+													data-toggle="modal"
+													data-target="#editModal${destination.id}"
+													data-id="${packageTour.id}"
+													data-title="${packageTour.title}"
+													data-description="${packageTour.description}"
+													data-price="${packageTour.price}"
+													data-category="${packageTour.category.id}"
+													data-image="${not empty imagesByTourPackage[packageTour.id] ? imagesByTourPackage[packageTour.id][0] : '/images/default.jpg'}">
+
+													<i class="fa-solid fa-pen-to-square"></i>
+
+												</button>
+
+												<!-- 
+												</form> -->
+											</c:if>
+
+										</div>
 										<!-- Ocene i recenzije -->
-										<form
-											action="/risTourist/users/userPage?ptId=${packageTour.id}"
-											method="post">
-											<input type="hidden" name="tourPackageId"
-												value="${packageTour.id}"> <label for="rating">Ocena:</label><br>
-											<div class="star-rating">
-												<input type="radio" id="star5_${packageTour.id}"
-													name="rating" value="5" /> <label
-													for="star5_${packageTour.id}">&#9733;</label> <input
-													type="radio" id="star4_${packageTour.id}" name="rating"
-													value="4" /> <label for="star4_${packageTour.id}">&#9733;</label>
-												<input type="radio" id="star3_${packageTour.id}"
-													name="rating" value="3" /> <label
-													for="star3_${packageTour.id}">&#9733;</label> <input
-													type="radio" id="star2_${packageTour.id}" name="rating"
-													value="2" /> <label for="star2_${packageTour.id}">&#9733;</label>
-												<input type="radio" id="star1_${packageTour.id}"
-													name="rating" value="1" /> <label
-													for="star1_${packageTour.id}">&#9733;</label>
-											</div>
-											<label for="review">Recenzija:</label><br>
-											<textarea id="review" name="review" rows="2"></textarea>
-											<br> <input type="submit"
-												value="Pošaljite recenziju i ocenu"
-												class="btn btn-primary mt-3">
-										</form>
+										<c:if test="${action != 'deleted'}">
+											<form
+												action="/risTourist/users/userPage?ptId=${packageTour.id}"
+												method="post">
+												<input type="hidden" name="tourPackageId"
+													value="${packageTour.id}"> <label for="rating">ocena:</label>
+												<c:set var="rating" value="${avgRatings[packageTour.id]}" />
+
+
+												<div class="star-rating">
+													<input type="radio" id="star5_${packageTour.id}"
+														name="rating" value="5" /> <label
+														for="star5_${packageTour.id}">&#9733;</label> <input
+														type="radio" id="star4_${packageTour.id}" name="rating"
+														value="4" /> <label for="star4_${packageTour.id}">&#9733;</label>
+													<input type="radio" id="star3_${packageTour.id}"
+														name="rating" value="3" /> <label
+														for="star3_${packageTour.id}">&#9733;</label> <input
+														type="radio" id="star2_${packageTour.id}" name="rating"
+														value="2" /> <label for="star2_${packageTour.id}">&#9733;</label>
+													<input type="radio" id="star1_${packageTour.id}"
+														name="rating" value="1" /> <label
+														for="star1_${packageTour.id}">&#9733;</label>
+												</div>
+												<label for="review">Recenzija:</label><br>
+												<textarea id="review" name="review" rows="2"></textarea>
+												<br>
+												<c:if
+													test="${not empty errorMessageReview and errorPackageId == packageTour.id}">
+													<div class="alert alert-danger mt-2">${errorMessageReview}</div>
+												</c:if>
+												<button type="submit" class="btn btn-outline-primary mt-2">
+													Pošaljite recenziju i ocenu</button>
+
+											</form>
+										</c:if>
 									</div>
 								</div>
 							</div>
 						</c:forEach>
 					</div>
 				</c:if>
-
-
-
 
 				<!-- Poruka ako nema dostupnih aranžmana -->
 				<c:if test="${empty tourPackages}">
@@ -409,20 +402,22 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
 		</div>
 	</div>
 
-
 	<!-- Modal sa statičkim podacima -->
 	<div class="modal fade" id="tourPackageModal" tabindex="-1"
 		role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
 		<div class="modal-dialog" role="document">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="exampleModalLabel">Detalji paketa</h5>
+					<h5 class="modal-title" id="exampleModalLabel">
+						<i class="fa-solid fa-circle-info"></i>
+					</h5>
 					<button type="button" class="close" data-dismiss="modal"
 						aria-label="Close">
 						<span aria-hidden="true">&times;</span>
 					</button>
 				</div>
-				<div class="modal-body" id="tourPackageDetails" style="max-height: 400px; overflow-y: auto;"></div>
+				<div class="modal-body" id="tourPackageDetails"
+					style="max-height: 400px; overflow-y: auto;"></div>
 				<div class="modal-footer">
 					<button type="button" class="btn btn-secondary"
 						data-dismiss="modal">Zatvori</button>
@@ -432,13 +427,99 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
 	</div>
 
 
+	<!-- Modal za edit destinacije -->
+	<div class="modal fade" id="editModal" tabindex="-1" role="dialog"
+		aria-labelledby="editModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-lg modal-dialog-centered"
+			role="document">
+			<div class="modal-content border-primary shadow-sm">
+				<form action="/risTourist/tours/updateDestination" method="POST"
+					enctype="multipart/form-data">
+					<div class="modal-header bg-primary text-white">
+						<h5 class="modal-title" id="editModalLabel">
+							<i class="fa-solid fa-pen-to-square"></i> Izmeni destinaciju
+						</h5>
+						<button type="button" class="close text-white"
+							data-dismiss="modal" aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
 
+					<div class="modal-body p-4">
+						<input type="hidden" id="editId" name="id" />
+
+						<div class="form-group">
+							<label for="editTitle">Naziv destinacije</label> <input
+								type="text" class="form-control form-control-lg" id="editTitle"
+								name="title" placeholder="Unesite naziv destinacije" required />
+						</div>
+
+						<div class="form-group">
+							<label for="editDescription">Opis</label>
+							<textarea class="form-control" id="editDescription"
+								name="description" rows="4"
+								placeholder="Unesite opis destinacije"></textarea>
+						</div>
+
+						<div class="form-row">
+							<div class="form-group col-md-6">
+								<label for="editPrice">Cena (EUR)</label> <input type="number"
+									class="form-control" id="editPrice" name="price" min="1"
+									placeholder="Unesite cenu" required />
+							</div>
+
+							<div class="form-group col-md-6">
+								<label for="editCategory">Kategorija</label> <select
+									class="form-control" id="editCategory" name="categoryId">
+									<c:forEach var="cat" items="${categories}">
+										<option value="${cat.id}">${cat.name}</option>
+									</c:forEach>
+								</select>
+							</div>
+						</div>
+						<div class="form-group">
+							<label>Trenutna slika:</label><br> <img id="currentImage"
+								src="" alt="Trenutna slika"
+								style="max-width: 200px; border-radius: 8px;">
+
+						</div>
+
+						<div class="form-group">
+							<label for="imageFile">Promeni sliku:</label><br> <input
+								type="file" id="imageFile" name="imageFile" accept="image/*">
+						</div>
+
+
+					</div>
+
+					<div class="modal-footer">
+						<button type="submit" class="btn btn-success">
+							<i class="fa-solid fa-check"></i> Sačuvaj izmene
+						</button>
+						<button type="button" class="btn btn-secondary"
+							data-dismiss="modal">
+							<i class="fa-solid fa-times"></i> Otkaži
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<c:if test="${not empty validationErrors}">
+		<div class="alert alert-danger">
+			<ul>
+				<c:forEach var="err" items="${validationErrors}">
+					<li>${err.defaultMessage}</li>
+				</c:forEach>
+			</ul>
+		</div>
+	</c:if>
 
 	<script>
 	
-	  // Funkcija za učitavanje detalja o aranžmanu putem AJAX-a
+
 	function loadTourPackageDetails(packageTourId) {
-    // Napravite AJAX zahtev ka serveru
     fetch('/risTourist/users/tourPackageDetails?packageTourId=' + packageTourId)
         .then(response => {
             if (!response.ok) {
@@ -451,29 +532,26 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
             console.log('Data:', data);
 
             if (data) {
-                // Dobijanje modalnog tela
+
                 const detailsElement = document.getElementById('tourPackageDetails');
                 if (detailsElement) {
-                    // Čišćenje prethodnog sadržaja
+
                     detailsElement.innerHTML = '';
 
-                    // Dodavanje naslova
                     const titleElement = document.createElement('h4');
                     titleElement.textContent = data.title;
                     detailsElement.appendChild(titleElement);
 
-                    // Dodavanje opisa
                     const descriptionElement = document.createElement('p');
                     descriptionElement.innerHTML = '<strong>Opis: </strong> ' + data.description;
                     detailsElement.appendChild(descriptionElement);
 
-                    // Dodavanje cene
                     const priceElement = document.createElement('p');
-                    priceElement.innerHTML = '<strong>Cena: </strong> ' + data.price.toFixed(2) + ' EUR';
+                    priceElement.innerHTML = '<strong>Cena od </strong> ' + data.price.toFixed(2) + '  <i class="fa-solid fa-euro-sign"></i>' ; 
+                    
                     detailsElement.appendChild(priceElement);
                 }
-                
-                // Otvori modal 
+
                 $('#tourPackageModal').modal('show');
             }
         })
@@ -518,10 +596,21 @@ SLIKE MODAL : --> /* Stilovi za modalni prozor */ .modal {
 	    });
 	});
 
+	$('#editModal').on('show.bs.modal', function (event) {
+		  const button = $(event.relatedTarget);
+		  $('#editId').val(button.data('id'));
+		  $('#editTitle').val(button.data('title'));
+		  $('#editDescription').val(button.data('description'));
+		  $('#editPrice').val(button.data('price'));
+		  $('#editCategory').val(button.data('category'));
+		  
+		  const imageUrl = button.data('image');
+		    $('#currentImage').attr('src', imageUrl);
+		});
 
-
-
+	
 	</script>
-
+	<footer class="bg-light text-center text-muted py-3 mt-auto">
+		&copy; 2025 Turistički Aranžmani </footer>
 </body>
 </html>

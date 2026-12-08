@@ -6,49 +6,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Početna - Turistički Aranžmani</title>
+<title>Novi turistički aranžman</title>
+
+<!-- Bootstrap -->
 <link rel="stylesheet"
 	href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<!-- Font Awesome -->
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js"></script>
+<style>
+</style>
+
+<link rel="stylesheet" type="text/css"
+	href="${pageContext.request.contextPath}/css/newTourPackage.css">
+
+
 </head>
 <body>
+
 	<!-- Navigacija -->
-	<nav class="navbar navbar-expand-lg navbar-light bg-light">
-		<a class="navbar-brand" >Turistički Aranžmani</a>
+	<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+		<a class="navbar-brand font-weight"
+			href="/risTourist/tours/availableDestinations"> <i
+			class="fas fa-map-marked-alt mr-2"></i> Turistički Aranžmani
+		</a>
 		<div class="collapse navbar-collapse">
 			<ul class="navbar-nav ml-auto">
-			<!-- 
-				<c:if test="${user.role == 'ROLE_ADMIN'}">
-					<li class="nav-item"><a class="nav-link"
-						href="/risTourist/categories/new">Dodaj novu kategoriju</a></li>
-				</c:if>
-				 -->
-				<c:if test="${user.role == 'ROLE_ADMIN'}">
-					<li class="nav-item"><a class="nav-link"
-						href="/risTourist/tours/newTourPackage">Dodaj novi aranžman</a></li>
-				</c:if>
 				<li class="nav-item"><a class="nav-link"
-					href="/risTourist/message/messages">Poruke</a></li>
+					href="/risTourist/tours/favourites" style="color: green;"><i
+						class="fas fa-heart mr-1"></i>Omiljene destinacije</a></li>
 				<li class="nav-item"><a class="nav-link"
-					href="/risTourist/tours/favourites">Omiljene destinacije</a></li>
+					href="/risTourist/friend/list" style="color: blue;"><i
+						class="fas fa-user-friends mr-1"></i>Prijateljstva</a></li>
 				<li class="nav-item"><a class="nav-link"
-					href="/risTourist/friend/list">Prijateljstva</a></li>
-				<li class="nav-item"><a class="nav-link"
-					href="/risTourist/users/userPage?userId=${userId}">Moj profil</a></li>
-				<li class="nav-item"><a class="nav-link" href="/risTourist">Odjavi
-						se</a></li>
+					href="/risTourist/users/userPage?userId=${userId}"
+					style="color: purple;"><i class="fas fa-user mr-1"></i>Moj
+						profil</a></li>
+				<li class="nav-item"><a class="nav-link text-danger"
+					href="/risTourist" style="color: red;"><i
+						class="fas fa-sign-out-alt mr-1"></i>Odjavi se</a></li>
 			</ul>
 		</div>
 	</nav>
 
-	<div class="container mt-5">
-		<div class="row">
-			<div class="col-md-6">
-				<div class="card shadow-sm">
-					<div class="card-header bg-primary text-white">Dodaj novi aranžman</div>
+	<!-- Glavni sadržaj -->
+	<div class="container flex-grow-1 d-flex justify-content-center">
+		<div class="row w-100">
+			<!-- Forma za dodavanje aranžmana -->
+			<div class="col-lg-6 col-md-12 mb-4">
+				<div class="card h-100">
+					<div class="card-header bg-primary text-white text-center">
+						<i class="fas fa-plus mr-2"></i>Dodaj novi aranžman
+					</div>
 					<div class="card-body">
+						<c:if test="${not empty successMessageTP}">
+							<div class="alert alert-success alert-dismissible fade show"
+								role="alert">
+								<i class="fas fa-check-circle mr-2"></i> ${successMessageTP}
+								<button type="button" class="close" data-dismiss="alert"
+									aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+						</c:if>
+						<c:if test="${not empty errorMessageTP}">
+							<div class="alert alert-danger alert-dismissible fade show"
+								role="alert">
+								<i class="fas fa-exclamation-triangle mr-2"></i>
+								${errorMessageTP}
+								<button type="button" class="close" data-dismiss="alert"
+									aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+						</c:if>
 
-
-						<form action="/risTourist/tours/createNew" method="post" enctype="multipart/form-data">
+						<form action="/risTourist/tours/createNew" method="post"
+							enctype="multipart/form-data">
 							<div class="form-group">
 								<label for="title">Naslov:</label> <input type="text"
 									class="form-control" id="title" name="title" maxlength="100"
@@ -66,68 +104,84 @@
 							</div>
 							<div class="form-group">
 								<label for="categoryId">Kategorija:</label> <select
-									class="form-control" id="categoryId" name="categoryId" required>
+									class="form-control  form-control-lg" id="categoryId"
+									name="categoryId" required>
 									<c:forEach var="cat" items="${categories}">
 										<option value="${cat.id}">${cat.name}</option>
 									</c:forEach>
 								</select>
 							</div>
 							<div class="form-group">
-						    	<label for="image">Izaberite sliku:</label>
-						        <input type="file" name="image" id="image" class="form-control" accept="image/*" required>
-						    </div>
+								<label for="image"><i class="fas fa-upload mr-2"></i>Izaberite
+									sliku:</label> <input type="file" name="image" id="image"
+									class="form-control-file" accept="image/*" required>
+							</div>
 							<input type="hidden" name="userId" value="${userId}">
-							<button type="submit" class="btn btn-primary btn-block mt-3">Dodaj
-								Aranžman</button>
+							<button type="submit" class="btn btn-primary w-100">
+								<i class="fas fa-plus mr-1"></i> Dodaj Aranžman
+							</button>
 						</form>
-						<!-- Prikaz poruka -->
-						<c:if test="${not empty successMessageTP}">
-							<div class="alert alert-success">${successMessageTP}</div>
-						</c:if>
-						<c:if test="${not empty errorMessageTP}">
-							<div class="alert alert-danger">${errorMessageTP}</div>
-						</c:if>
 					</div>
 				</div>
 			</div>
 
-			<div class="col-md-6">
-				<div class="card shadow-sm">
-					<div class="card-header bg-secondary text-white">Dodaj novu kategoriju</div>
+			<!-- Forma za dodavanje kategorije -->
+			<div class="col-lg-6 col-md-12 mb-4">
+				<div class="card">
+					<!--  h-100 -->
+					<div class="card-header bg-secondary text-white text-center">
+						<i class="fas fa-tags mr-2"></i>Dodaj novu kategoriju
+					</div>
 					<div class="card-body">
-						<form action="/risTourist/categories/add" method="post" enctype="multipart/form-data">
+						<c:if test="${not empty successMessageCat}">
+							<div class="alert alert-success alert-dismissible fade show"
+								role="alert">
+								<i class="fas fa-check-circle mr-2"></i> ${successMessageCat}
+								<button type="button" class="close" data-dismiss="alert"
+									aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+						</c:if>
+						<c:if test="${not empty errorMessageCat}">
+							<div class="alert alert-danger alert-dismissible fade show"
+								role="alert">
+								<i class="fas fa-exclamation-triangle mr-2"></i>
+								${errorMessageCat}
+								<button type="button" class="close" data-dismiss="alert"
+									aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+						</c:if>
+
+						<form action="/risTourist/categories/add" method="post"
+							enctype="multipart/form-data">
 							<div class="form-group">
 								<label for="name">Naziv kategorije:</label> <input type="text"
 									class="form-control" id="name" name="name" maxlength="100"
 									required>
 							</div>
 							<div class="form-group">
-								<label for="description">Opis kategorije:</label>
+								<label for="categoryDescription">Opis kategorije:</label>
 								<textarea class="form-control" id="categoryDescription"
 									name="description" required></textarea>
 							</div>
 							<div class="form-group">
-						    	<label for="imageCat">Izaberite sliku:</label>
-						        <input type="file" name="imageCat" id="imageCat" class="form-control" accept="image/*" required>
-						    </div>
-							<button type="submit" class="btn btn-secondary btn-block mt-3">Dodaj
-								Kategoriju</button>
+								<label for="imageCat"><i class="fas fa-upload mr-2"></i>Izaberite
+									sliku:</label> <input type="file" name="imageCat" id="imageCat"
+									class="form-control-file" accept="image/*" required>
+							</div>
+							<button type="submit" class="btn btn-secondary w-100">
+								<i class="fas fa-tags mr-1"></i> Dodaj kategoriju
+							</button>
 						</form>
-						<!-- Prikaz poruka -->
-						<c:if test="${not empty successMessageCat}">
-							<div class="alert alert-success">${successMessageCat}</div>
-						</c:if>
-						<c:if test="${not empty errorMessageCat}">
-							<div class="alert alert-danger">${errorMessageCat}</div>
-						</c:if>
 					</div>
 				</div>
 			</div>
 		</div>
 	</div>
 
-	<!-- Bootstrap JS -->
-	<script
-		src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+	<!-- Footer -->
+	<footer class="bg-light text-center text-muted py-3 mt-auto">
+		&copy; 2025 Turistički Aranžmani </footer>

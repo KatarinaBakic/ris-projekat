@@ -6,6 +6,10 @@ import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+
 
 /**
  * The persistent class for the tourpackages database table.
@@ -27,21 +31,32 @@ public class Tourpackage implements Serializable {
 	private String description;
 
 	private int isDeleted;
-
+	private int isMain;
 	private Float price;
-
 	private String title;
+	
+	@Column(name = "latitude")
+	private Double latitude;
+
+	@Column(name = "longitude")
+	private Double longitude;
+	
 
 	//bi-directional many-to-one association to Favorite
+	@JsonIgnore
 	@OneToMany(mappedBy="tourpackage")
 	private List<Favorite> favorites;
 
 	//bi-directional many-to-one association to Packagereview
+	@JsonIgnore
 	@OneToMany(mappedBy="tourpackage")
 	private List<Packagereview> packagereviews;
 
 	//bi-directional many-to-one association to Tourpackageimage
-	@OneToMany(mappedBy="tourpackage")
+	//@JsonIgnore
+	@JsonProperty("tourpackageimages")
+	@OneToMany(mappedBy="tourpackage", fetch = FetchType.EAGER)
+	//@OneToMany(mappedBy="tourpackage")
 	private List<Tourpackageimage> tourpackageimages;
 
 	//bi-directional many-to-one association to Category
@@ -54,6 +69,12 @@ public class Tourpackage implements Serializable {
 	@JoinColumn(name="userId")
 	private User user;
 
+
+	@JsonProperty("categoryId")
+	public Long getCategoryIdForJson() {
+	    return (category != null) ? category.getId() : null;
+	}
+	
 	public Tourpackage() {
 	}
 
@@ -89,6 +110,10 @@ public class Tourpackage implements Serializable {
 		this.isDeleted = isDeleted;
 	}
 
+	public void setIsMain(int isMain) {
+		this.isMain = isMain;
+	}
+	
 	public Float getPrice() {
 		return this.price;
 	}
@@ -185,6 +210,22 @@ public class Tourpackage implements Serializable {
 
 	public void setUser(User user) {
 		this.user = user;
+	}
+
+	public void setLatitude(Double latitude) {
+		this.latitude = latitude;
+	}
+
+	public void setLongitude(Double longitude) {
+		this.longitude = longitude;
+	}
+
+	public Double getLatitude() {
+		return latitude;
+	}
+
+	public Double getLongitude() {
+		return longitude;
 	}
 
 }

@@ -13,18 +13,22 @@
 
 <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 <link rel="stylesheet" type="text/css" href="css/homepage.css">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 </head>
 <body>
 	<!-- Header sa linkovima za registraciju i prijavu -->
 	<nav class="navbar navbar-expand-lg navbar-light bg-light">
-		<a class="navbar-brand">Turistički aranžmani</a>
+		<a class="navbar-brand"><i class="fas fa-map-marked-alt mr-2"></i>Turistički aranžmani</a>
 		<div class="collapse navbar-collapse">
 			<ul class="navbar-nav ml-auto">
 				<li class="nav-item"><a class="nav-link"
-					href="/risTourist/users/login">Prijava</a></li>
+					href="/risTourist/users/login" style ="color:blue;">Prijavite se</a></li>
 				<li class="nav-item"><a class="nav-link"
-					href="/risTourist/users/registration">Registracija</a></li>
+					href="/risTourist/users/registration" style ="color:green;">Registrujte se</a></li>
 			</ul>
 		</div>
 	</nav>
@@ -64,7 +68,7 @@
 						<c:if test="${category.tourPackages != null and not empty category.tourPackages}">
 							<ul>
 								<c:forEach var="packagee" items="${category.tourPackages}">
-									<li><strong>${packagee.title}</strong> - Cena: <fmt:formatNumber
+									<li><strong>${packagee.title}</strong> - Cena od: <fmt:formatNumber
 											value="${packagee.price}" /> EUR<br></li>
 								</c:forEach>
 							</ul>

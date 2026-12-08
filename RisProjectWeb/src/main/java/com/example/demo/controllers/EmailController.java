@@ -32,79 +32,91 @@ public class EmailController {
 
 	@Autowired
 	EmailService service;
-	
+
 	@Autowired
 	UserRepository ur;
 
 	@PostMapping("send")
-	public ResponseEntity<?> sendIzvestaj(@RequestBody @Valid EmailDTO email, Integer flagFunction, Long idCategory, Long userId, BindingResult result) throws Exception {
-
-		if (result.hasErrors()) {
-			List<String> errors = result.getAllErrors()
-                    .stream()
-                    .map(ObjectError::getDefaultMessage)
-                    .collect(Collectors.toList());
-			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errors);
+	public boolean sendIzvestaj(@RequestBody EmailDTO email, Integer flagFunction, Long idCategory, Long userId)
+			throws Exception {
+		if (email.getTo() == null || email.getTo().isEmpty()) {
+			throw new IllegalArgumentException("Email primaoca je obavezan");
 		}
-		if (!service.slanjeMejla(email, flagFunction, idCategory, userId))
-			throw new EmailNotSentException("Neuspelo slanje mejla.");
-		return ResponseEntity.status(HttpStatus.OK).body("Mail je uspešno poslat: " +email.getTo());
+		return service.slanjeMejla(email, flagFunction, idCategory, userId);
 	}
-	
+
 	@GetMapping("reportForReviews/{userId}")
-	public void getReportForReviews(@RequestParam(value = "idCategory", defaultValue="-1") Long idCategory, @PathVariable("userId") Long userId, HttpServletResponse response, Model m) throws Exception {
-		
-		if(ur.findById(userId).isEmpty()) {
-			return ;
+	public ResponseEntity<String> getReportForReviews(
+			@RequestParam(value = "idCategory", defaultValue = "-1") Long idCategory,
+			@PathVariable("userId") Long userId, HttpServletResponse response, Model m) throws Exception {
+
+		if (ur.findById(userId).isEmpty()) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Korisnik ne postoji");
 		}
-		
+
 		User user = ur.findById(userId).get();
-		
+
 		EmailDTO emailDTO = new EmailDTO();
 		emailDTO.setTo(user.getEmail());
 		emailDTO.setNaslov("reviewsForTours.pdf");
 		emailDTO.setText("U prilogu je izvestaj o recenzijama za izabrane destinacije.");
 		emailDTO.setFrom("katarina.bakic.jovic@gmail.com");
 		emailDTO.setSubject("Izvestaj reviewsForTours.pdf");
-		
-		sendIzvestaj(emailDTO, 1, idCategory, userId, null);
-		
+
+		boolean sent = sendIzvestaj(emailDTO, 1, idCategory, userId);
+		if (sent)
+			return ResponseEntity.ok("Email je poslat");
+		else
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Neuspelo slanje mejla");
+
 	}
-	
+
 	@GetMapping("favoriteDestinations/{userId}")
-	public void getFavoriteDestinationsReport(@RequestParam(value = "idCategory", defaultValue="-1") Long idCategory, @PathVariable("userId") Long userId, HttpServletResponse response, Model m) throws Exception {
-		
-		if(ur.findById(userId).isEmpty()) {
-			return ;
+	public ResponseEntity<String> getFavoriteDestinationsReport(@RequestParam(value = "idCategory", defaultValue = "-1") Long idCategory,
+			@PathVariable("userId") Long userId, HttpServletResponse response, Model m) throws Exception {
+
+		if (ur.findById(userId).isEmpty()) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Korisnik ne postoji");
 		}
-		
+
 		User user = ur.findById(userId).get();
-		
+
 		EmailDTO emailDTO = new EmailDTO();
 		emailDTO.setTo(user.getEmail());
 		emailDTO.setNaslov("favoriteDestinations.pdf");
 		emailDTO.setText("U prilogu je izvestaj o Vasim omiljenim destinacijama.");
 		emailDTO.setFrom("katarina.bakic.jovic@gmail.com");
 		emailDTO.setSubject("Izvestaj favoriteDestinations.pdf");
-		
-		sendIzvestaj(emailDTO, 2, idCategory, userId, null);
+
+		boolean sent = sendIzvestaj(emailDTO, 2, idCategory, userId);
+		if (sent)
+			return ResponseEntity.ok("Email je poslat");
+		else
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Neuspelo slanje mejla");
 	}
+
 	@GetMapping("tourPackagesDetails/{userId}")
-	public void getTourPackagesDetailsReport(@PathVariable("userId") Long userId, @RequestParam(value = "idCategory", defaultValue = "-1") Long idCategory,  HttpServletResponse response, Model m) throws Exception {
-		
-		if(ur.findById(userId).isEmpty()) {
-			return ;
+	public ResponseEntity<String> getTourPackagesDetailsReport(@PathVariable("userId") Long userId,
+			@RequestParam(value = "idCategory", defaultValue = "-1") Long idCategory, HttpServletResponse response,
+			Model m) throws Exception {
+
+		if (ur.findById(userId).isEmpty()) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Korisnik ne postoji");
 		}
-		
+
 		User user = ur.findById(userId).get();
-		
+
 		EmailDTO emailDTO = new EmailDTO();
 		emailDTO.setTo(user.getEmail());
 		emailDTO.setNaslov("tourPackagesDetails.pdf");
 		emailDTO.setText("U prilogu je izvestaj o ponudjenim destinacijama.");
 		emailDTO.setFrom("katarina.bakic.jovic@gmail.com");
 		emailDTO.setSubject("Izvestaj tourPackagesDetails.pdf");
-		
-		sendIzvestaj(emailDTO, 3, idCategory, userId, null);
+
+		boolean sent = sendIzvestaj(emailDTO, 3, idCategory, userId);
+		if (sent)
+			return ResponseEntity.ok("Email je poslat");
+		else
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Neuspelo slanje mejla");
 	}
 }

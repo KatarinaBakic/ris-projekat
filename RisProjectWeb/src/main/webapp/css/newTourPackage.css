@@ -1,0 +1,56 @@
+body {
+    background-color: #f9f9f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Kartice */
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Naslov kartice */
+.card-header {
+    font-size: 1.4rem;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Forme */
+.form-group {
+    margin-bottom: 20px;
+}
+
+input.form-control, textarea.form-control, select.form-control {
+    border-radius: 10px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+    padding: 10px;
+}
+
+textarea {
+    resize: none;
+}
+
+/* Dugmad */
+.btn {
+    border-radius: 20px;
+    padding: 10px 20px;
+}
+
+/* Navbar */
+.navbar {
+    margin-bottom: 40px;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+}
+
+/* Alerti */
+.alert {
+    margin-bottom: 15px;
+}

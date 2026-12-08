@@ -5,13 +5,19 @@ import java.util.List;
 
 public class TourPackageDTO {
 	
-	private Integer id;
+	private Long id;
     private String title;
     private String description;
     private Float price;
     private List<String> images = new ArrayList<>();
+    private Double averageRating;
+    private List<TourPackageImageDTO> tourpackageimages;
+    private Double latitude;
+    private Double longitude;
+    private Long categoryId;
+    private String categoryName;
     
-    public TourPackageDTO(String title, Float price, String description) {
+	public TourPackageDTO(String title, Float price, String description) {
     	this.title = title;
         this.price = price;
         this.description = description;
@@ -21,12 +27,12 @@ public class TourPackageDTO {
 		// TODO Auto-generated constructor stub
 	}
 
-	public Integer getId() {
+	public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
-        this.id = id;
+    public void setId(long l) {
+        this.id = l;
     }
 
     public String getTitle() {
@@ -61,7 +67,14 @@ public class TourPackageDTO {
         this.price = float1;
     }
     
+    public Double getAverageRating() {
+		return averageRating;
+	}
 
+	public void setAverageRating(Double averageRating) {
+		this.averageRating = averageRating;
+	}
+    
     @Override
     public String toString() {
         return "TourPackageDTO{" +
@@ -71,4 +84,43 @@ public class TourPackageDTO {
                 ", price=" + price +
                 '}';
     }
+
+    public List<TourPackageImageDTO> getTourpackageimages() { return tourpackageimages; }
+    public void setTourpackageimages(List<TourPackageImageDTO> tourpackageimages) { 
+        this.tourpackageimages = tourpackageimages; 
+    }
+    
+    public Long getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(Long categoryId) {
+        this.categoryId = categoryId;
+    }
+
+    public String getCategoryName() {
+        return categoryName;
+    }
+
+    public void setCategoryName(String categoryName) {
+        this.categoryName = categoryName;
+    }
+
+	public Double getLatitude() {
+		return latitude;
+	}
+
+	public void setLatitude(Double latitude) {
+		this.latitude = latitude;
+	}
+
+	public Double getLongitude() {
+		return longitude;
+	}
+
+	public void setLongitude(Double longitude) {
+		this.longitude = longitude;
+	}
+
+    
 }

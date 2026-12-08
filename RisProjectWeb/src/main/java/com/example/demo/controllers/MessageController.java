@@ -17,6 +17,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.repositories.MessageRepository;
 import com.example.demo.repositories.UserRepository;
+import com.example.demo.service.FriendService;
 import com.example.demo.service.MessageService;
 import com.example.demo.service.UserService;
 
@@ -38,6 +39,9 @@ public class MessageController {
 	UserService us;
 	
 	@Autowired
+	FriendService fs;
+	
+	@Autowired
 	UserRepository ur;
 	
 	@GetMapping("/messages")
@@ -53,7 +57,7 @@ public class MessageController {
 		
 		model.addAttribute("sentMessages", sentMessages);
 		model.addAttribute("receivedMessages", receivedMessages);
-		return "messages"; // JSP stranica za inbox
+		return "messages"; 
 	}
 
 	@GetMapping("/newMessage")
@@ -61,11 +65,10 @@ public class MessageController {
 
 		Long senderId = (Long) request.getSession().getAttribute("userId");
 		User sender = us.getUserById(senderId);
-		//System.out.println("USER ID: " + senderId);
-
-		// Uzimamo sve korisnike osim prijavljenog korisnika
-		List<User> allUsers = us.getAllUsers(); // Metoda za preuzimanje svih korisnika
-		List<User> recipients = allUsers.stream().filter(user -> user.getId() != sender.getId())
+		
+		List<User> allUsers = us.getAllUsers(); 		
+		List<User> allFriends = fs.getFriendsByUserId(senderId); 
+		List<User> recipients = allFriends.stream().filter(user -> user.getId() != sender.getId())
 				.collect(Collectors.toList());
 
 		model.addAttribute("recipients", recipients);
@@ -81,10 +84,9 @@ public class MessageController {
 		User sender   = us.getUserById(senderId); 
 		User receiver = us.getUserById(recipientId); 
 
-		// Slanje poruke
 		ms.sendMessage(sender, receiver, content, title);
 	
-		return "redirect:/message/messages"; // Preusmeri na inbox nakon slanja
+		return "redirect:/message/messages"; 
 	}
 	
 	@PostMapping("delete/{messageId}")
@@ -94,24 +96,28 @@ public class MessageController {
 	    } else {
 	        redirectAttributes.addFlashAttribute("errorMessage", "Greška prilikom brisanja poruke.");
 	    }
-	    return "redirect:/message/messages"; // ili odgovarajuća stranica
+	    return "redirect:/message/messages"; 
 	}
 	
 	@GetMapping("reply")
-	public String newMessage(@RequestParam(required = false) Long receiverId, Model model, HttpServletRequest request) {
+	public String newMessage(@RequestParam(required = false) Long receiverId, @RequestParam(required = false) String title, Model model, HttpServletRequest request) {
 		
+		System.out.println(title);
 		Long senderId = (Long) request.getSession().getAttribute("userId");
-		List<User> recipients = us.getAllUsers().stream().filter(user -> user.getId() != senderId)
-				.collect(Collectors.toList());
+		List<User> allFriends = fs.getFriendsByUserId(senderId);
+		List<User> recipients = allFriends.stream().filter(user -> user.getId() != senderId)
+				.collect(Collectors.toList()); 
 
 		model.addAttribute("recipients", recipients);
 		
 	    if (receiverId != null) {
 	        User receiver = (User) ur.findById(receiverId).get();
 	        model.addAttribute("replyTo", receiver);
-	        System.out.println("REPLY TO : " + receiver.getId());
 	    }
-	    return "newMessage"; // JSP stranica za kreiranje poruke
+	    
+	    model.addAttribute("messageTitle", title);
+	    
+	    return "newMessage";
 	}
 
 

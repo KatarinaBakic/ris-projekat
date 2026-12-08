@@ -4,6 +4,8 @@ import java.io.Serializable;
 import jakarta.persistence.*;
 import java.sql.Timestamp;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 
 /**
  * The persistent class for the tourpackageimages database table.
@@ -22,10 +24,13 @@ public class Tourpackageimage implements Serializable {
 	private String imageUrl;
 
 	private int isDeleted;
+	
+	private int isMain;
 
 	private Timestamp uploadedAt;
 
 	//bi-directional many-to-one association to Tourpackage
+	@JsonIgnore
 	@ManyToOne
 	@JoinColumn(name="tourPackageId")
 	private Tourpackage tourpackage;
@@ -56,6 +61,9 @@ public class Tourpackageimage implements Serializable {
 	public void setIsDeleted(int isDeleted) {
 		this.isDeleted = isDeleted;
 	}
+	public void setIsMain(int isMain) {
+		this.isMain = isMain;
+	}
 
 	public Timestamp getUploadedAt() {
 		return this.uploadedAt;
@@ -71,6 +79,11 @@ public class Tourpackageimage implements Serializable {
 
 	public void setTourpackage(Tourpackage tourpackage) {
 		this.tourpackage = tourpackage;
+	}
+
+	public int getIsMain() {
+		// TODO Auto-generated method stub
+		return this.isMain;
 	}
 
 }

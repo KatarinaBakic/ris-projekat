@@ -25,30 +25,23 @@ public class FriendService {
 	public List<Friend> getPendingRequestsSentByUser(long userId) {
 		List<Friend> listUsers = fr.findSentRequestFriendsByUserId(userId, "pending");
 
-		// System.out.println("LISTA: " + listUsers.size());
 		return listUsers;
 	}
 
-	// OVDE JE PROBLEM, ZAHTEV KADA SE POSALJE BUDE NA PENDING, ali nema rejected
-	// vrednost u bazi!
 	public List<Friend> getPendingRequestsReceivedByUser(long userId) {
 		List<Friend> listUsers = fr.findReceivedRequestFriendsByUserId(userId, "pending");
-//		System.out.println("LISTA received: " + listUsers.size());
+		
 		return listUsers;
 	}
 
-	// Slanje novog zahteva za prijateljstvo
 	public Friend sendFriendRequest(long userId, long friendId) {
-System.out.println("TUUUUUUUUUUUUUUUUUUUUUUU");
 		User user1 = ur.findById(userId).get();
 		User user2 = ur.findById(friendId).get();
 
-		// Proveri korisnike u bazi da li su validni
 		if (ur.findById(userId).isEmpty() || ur.findById(friendId).isEmpty()) {
 			throw new RuntimeException("One of the users does not exist");
 		}
 
-		// PROVERA DA AKO POSTOJI ZAPIS DA SE STARI AZURIRA, DA SE NE KREIRA NOVI!:
 		Friend existingFriend = fr.findByUser1AndUser2(user1, user2);
 		if (existingFriend != null) {
 			existingFriend.setIsDeleted(0);
@@ -66,15 +59,12 @@ System.out.println("TUUUUUUUUUUUUUUUUUUUUUUU");
 			friend.setStatus("pending");
 
 			return fr.save(friend);
-
 		}
-
 	}
 
-	// VRATITI SVE PRIHVACENE ZAHTEVE PRIJATELJSTVA
 	public List<User> getFriendsByUserId(Long userId) {
 		List<User> friends = fr.findFriendsByUserId(userId, "accept");
-
+		
 		return friends;
 	}
 
@@ -83,14 +73,7 @@ System.out.println("TUUUUUUUUUUUUUUUUUUUUUUU");
 	}
 
 	public String updateStatusRequest(long requestId, String status, Integer delete) {
-		System.out.println("EWQQQQQQQQQQQQQQQQQ" + requestId);
 		Optional<Friend> optionalFriend = fr.findById(requestId);
-
-		// PREUREDITI U EXCEPTION
-		/*
-		 * if (friend == null) { new
-		 * IllegalArgumentException("Ne postoji traženi zahtev!"); }
-		 */
 		if (optionalFriend.isPresent()) {
 			Friend friend = optionalFriend.get();
 			friend.setStatus(status);
@@ -98,21 +81,9 @@ System.out.println("TUUUUUUUUUUUUUUUUUUUUUUU");
 			friend.setCreatedAt(new Timestamp(System.currentTimeMillis()));
 
 			fr.save(friend);
-
-			System.out.println("USER ID: " + friend.getUser1().getId());
-			System.out.println("FRIEND ID: " + friend.getUser2().getId());
-
 			return "redirect:/friend/list";
 		} else {
-			System.out.println("Ne postoji zahtev sa ID-jem: " + requestId);
 			return "Ne postoji trazeni zahtev!";
 		}
-	}
-	
-	
-	/*
-	public String deleteRequest(long userId1, long userId2) {
-		return "";
-	}
-	*/
+	}	
 }

@@ -18,5 +18,4 @@ public interface MessageRepository extends JpaRepository<Message, Integer>{
 	List<Message> findByUser1(User receiver);
 
 	Optional<Message> findById(Long messageId);
-
 }

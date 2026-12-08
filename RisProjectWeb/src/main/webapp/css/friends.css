@@ -1,0 +1,53 @@
+body {
+	background-color: #f9f9f9;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+.card {
+	height: 260px;
+	border-radius: 15px;
+	overflow: hidden;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+	margin-bottom: 20px;
+}
+
+.card-header {
+	font-size: 1.2rem;
+	text-align: center;
+	padding: 15px;
+}
+
+.form-control, .form-control-file {
+	border-radius: 10px;
+}
+
+.btn {
+	border-radius: 20px;
+}
+
+.table-container {
+    height: 200px; /* Visina dovoljna za ~2 reda tabele + zaglavlje */
+    overflow-y: auto;  /* Skrol unutar tabele */
+}
+
+.table-container table thead th {
+    position: sticky;  /* Da zaglavlje ostane na vrhu i pri skrolovanju */
+    top: 0;
+    background: white; /* Da zaglavlje ne nestane kada se skroluje */
+    z-index: 2;
+}
+
+table {
+	margin-bottom: 0;
+}
+
+footer {
+	margin-top: auto;
+}
+
+select.form-control {
+	height: 45px;
+	font-size: 1rem;
+}

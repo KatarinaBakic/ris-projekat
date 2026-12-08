@@ -8,7 +8,7 @@
     gap: 8px; /* Razmak između zvezdica */
 }
 
-/* Sakrij radio dugmadi, samo label-e će biti vidljive */
+/* Sakrij radio, samo labele će biti vidljive */
 .star-rating input[type="radio"] {
     display: none;
 }

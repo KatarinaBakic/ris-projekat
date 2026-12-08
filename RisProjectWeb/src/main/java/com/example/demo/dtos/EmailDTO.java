@@ -6,8 +6,6 @@ import jakarta.validation.constraints.Size;
 
 public class EmailDTO {
 
-	//nemamo validaciju za naslov knjige jer ćemo imati opciju i da pošaljemo 
-	//jednostavan mail, bez attachment-a
 	 private String naslov;
 
 	@NotBlank(message = "Subject ne sme biti prazan.")

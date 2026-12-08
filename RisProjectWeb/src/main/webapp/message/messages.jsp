@@ -4,170 +4,183 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Početna - Turistički Aranžmani</title>
+<title>Poruke - Turistički Aranžmani</title>
+
+<!-- Bootstrap -->
 <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-
-<style>
-
-</style>
+<!-- Font Awesome za ikonice -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <link rel="stylesheet" type="text/css" href="../css/message.css">
 </head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
-        <a class="navbar-brand font-weight-bold">Turistički Aranžmani</a>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Navigacija -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm mb-4">
+        <a class="navbar-brand font-weight" href="/risTourist/tours/availableDestinations"> <i class="fas fa-map-marked-alt mr-2"></i> Turistički Aranžmani</a>
         <div class="collapse navbar-collapse">
             <ul class="navbar-nav ml-auto">
-                <li class="nav-item"><a class="nav-link" href="/risTourist/message/newMessage">Nova poruka</a></li>
-                <li class="nav-item"><a class="nav-link" href="/risTourist/tours/favourites">Omiljene destinacije</a></li>
-                <li class="nav-item"><a class="nav-link" href="/risTourist/friend/list">Prijateljstva</a></li>
-                <li class="nav-item"><a class="nav-link" href="/risTourist/users/userPage">Moj profil</a></li>
-                <li class="nav-item"><a class="nav-link" href="/risTourist">Odjavi se</a></li>
+                <li class="nav-item"><a class="nav-link" href="/risTourist/message/newMessage"  style="color: orange;"><i class="fas fa-inbox mr-1"></i>Nova poruka</a></li>
+                <li class="nav-item"><a class="nav-link" href="/risTourist/tours/favourites"  style="color: green;"> <i class="fas fa-heart mr-1"></i>Omiljene destinacije</a></li>
+                <li class="nav-item"><a class="nav-link" href="/risTourist/friend/list"  style="color: blue;"><i class="fas fa-user-friends mr-1"></i>Prijateljstva</a></li>
+                <li class="nav-item"><a class="nav-link" href="/risTourist/users/userPage" style="color: purple;"><i class="fas fa-user mr-1"></i>Moj profil</a></li>
+                <li class="nav-item"><a class="nav-link text-danger" href="/risTourist"  style="color: red;"><i class="fas fa-sign-out-alt mr-1"></i>Odjavi se</a></li>
             </ul>
         </div>
     </nav>
 
-    <div class="container">
+    <!-- Glavni sadržaj -->
+    <div class="container flex-grow-1">
         <div class="row">
             <!-- Primljene poruke -->
-            <div class="col-md-6">
-                <h2>Primljene poruke</h2>
-                <c:if test="${not empty receivedMessages}">
-                    <div class="scrollable-div">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Pošiljalac</th>
-                                    <th>Sadržaj</th>
-                                    <th>Vreme slanja</th>
-                                    <th>Opcije</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <c:forEach var="message" items="${receivedMessages}">
-                                    <tr>
-                                        <td>${message.user2.firstName} ${message.user2.lastName}</td>
-                                        <td>
-	                                       <p><b>${message.title}</b></p>
-	                                        <div>
-							                    <!-- Skratite tekst na 50 karaktera -->
-							                    <c:choose>
-							                        <c:when test="${fn:length(message.content) > 50}">
-							                            <span class="short-text">${fn:substring(message.content, 0, 50)}...</span>
-							                            <span class="full-text d-none">${message.content}</span>
-							                            <button type="button" class="btn btn-link btn-sm toggle-text">Prikaži više</button>
-							                        </c:when>
-							                        <c:otherwise>
-							                            <span>${message.content}</span>
-							                        </c:otherwise>
-							                    </c:choose>
-							                </div>
-						                </td>
-                                        <td>${message.timestamp}</td>
-                                        <td>
-                                            <form action="/risTourist/message/delete/${message.id}" method="post" style="display:inline;">
-                                                <button type="submit" class="btn btn-danger btn-sm">Obriši</button>
-                                            </form>
-                                            <form action="/risTourist/message/reply" method="get" target="_blank" style="display:inline;">
-                                                <input type="hidden" name="receiverId" value="${message.user2.id}" />
-                                                <button type="submit" class="btn btn-primary btn-sm">Odgovori</button>
-                                            </form>
-                                        </td>
-                                    </tr>
-                                </c:forEach>
-                            </tbody>
-                        </table>
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm rounded-3 h-100">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h4 class="mb-0">Primljene poruke</h4>
                     </div>
-                </c:if>
-                <c:if test="${empty receivedMessages}">
-                    <div class="alert alert-warning mt-4" role="alert">
-                        Nema poruka za prikaz.
+                    <div class="card-body p-0">
+                        <c:if test="${not empty receivedMessages}">
+                            <div class="scrollable-div">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Pošiljalac</th>
+                                            <th>Sadržaj</th>
+                                            <th>Vreme</th>
+                                            <th class="text-center">Opcije</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <c:forEach var="message" items="${receivedMessages}">
+                                            <tr>
+                                                <td><strong>${message.user2.firstName} ${message.user2.lastName}</strong></td>
+                                                <td>
+                                                    <b>${message.title}</b><br>
+                                                    <c:choose>
+                                                        <c:when test="${fn:length(message.content) > 50}">
+                                                            <span class="short-text text-muted">${fn:substring(message.content, 0, 50)}...</span>
+                                                            <span class="full-text d-none">${message.content}</span>
+                                                            <button type="button" class="btn btn-link btn-sm p-0 toggle-text">Prikaži više</button>
+                                                        </c:when>
+                                                        <c:otherwise>
+                                                            <span>${message.content}</span>
+                                                        </c:otherwise>
+                                                    </c:choose>
+                                                </td>
+                                                <td class="small text-muted">${message.timestamp}</td>
+                                                <td class="text-center">
+                                                    <form action="/risTourist/message/delete/${message.id}" method="post" class="d-inline">
+                                                        <button type="submit" class="btn btn-sm btn-danger">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                    <form action="/risTourist/message/reply" method="get" target="_blank" class="d-inline">
+                                                        <input type="hidden" name="receiverId" value="${message.user2.id}" />
+                                                        <input type="hidden" name="title" value="${message.title}" />
+                                                        <button type="submit" class="btn btn-sm btn-primary">
+                                                            <i class="fas fa-reply"></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        </c:forEach>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </c:if>
+                        <c:if test="${empty receivedMessages}">
+                            <div class="alert alert-warning m-3" role="alert">
+                                Nema poruka za prikaz.
+                            </div>
+                        </c:if>
                     </div>
-                </c:if>
+                </div>
             </div>
 
             <!-- Poslate poruke -->
-            <div class="col-md-6">
-                <h2>Poslate poruke</h2>
-                <c:if test="${not empty sentMessages}">
-                    <div class="scrollable-div">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Primaoc</th>
-                                    <th>Sadržaj</th>
-                                    <th>Vreme slanja</th>
-                                    <th>Opcije</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <c:forEach var="message" items="${sentMessages}">
-                                    <tr>
-                                        <td>${message.user1.firstName} ${message.user1.lastName}</td>
-                                        <td> 
-                                        	<p><b>${message.title}</b></p>
-                                        	<div>
-							                    <!-- Skratite tekst na 50 karaktera -->
-							                    <c:choose>
-							                        <c:when test="${fn:length(message.content) > 50}">
-							                            <span class="short-text">${fn:substring(message.content, 0, 50)}...</span>
-							                            <span class="full-text d-none">${message.content}</span>
-							                            <button type="button" class="btn btn-link btn-sm toggle-text">Prikaži više</button>
-							                        </c:when>
-							                        <c:otherwise>
-							                            <span>${message.content}</span>
-							                        </c:otherwise>
-							                    </c:choose>
-							                </div>
-                						</td>
-                                        <td>${message.timestamp}</td>
-                                        <td>
-                                            <form action="/risTourist/message/delete/${message.id}" method="post" style="display:inline;">
-                                                <button type="submit" class="btn btn-danger btn-sm">Obriši</button>
-                                            </form>
-                                        </td>
-                                    </tr>
-                                </c:forEach>
-                            </tbody>
-                        </table>
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm rounded-3 h-100">
+                    <div class="card-header bg-success text-white text-center">
+                        <h4 class="mb-0">Poslate poruke</h4>
                     </div>
-                </c:if>
-                <c:if test="${empty sentMessages}">
-                    <div class="alert alert-warning mt-4" role="alert">
-                        Nema poruka za prikaz.
+                    <div class="card-body p-0">
+                        <c:if test="${not empty sentMessages}">
+                            <div class="scrollable-div">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Primaoc</th>
+                                            <th>Sadržaj</th>
+                                            <th>Vreme</th>
+                                            <th class="text-center">Opcije</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <c:forEach var="message" items="${sentMessages}">
+                                            <tr>
+                                                <td><strong>${message.user1.firstName} ${message.user1.lastName}</strong></td>
+                                                <td>
+                                                    <b>${message.title}</b><br>
+                                                    <c:choose>
+                                                        <c:when test="${fn:length(message.content) > 50}">
+                                                            <span class="short-text text-muted">${fn:substring(message.content, 0, 50)}...</span>
+                                                            <span class="full-text d-none">${message.content}</span>
+                                                            <button type="button" class="btn btn-link btn-sm p-0 toggle-text">Prikaži više</button>
+                                                        </c:when>
+                                                        <c:otherwise>
+                                                            <span>${message.content}</span>
+                                                        </c:otherwise>
+                                                    </c:choose>
+                                                </td>
+                                                <td class="small text-muted">${message.timestamp}</td>
+                                                <td class="text-center">
+                                                    <form action="/risTourist/message/delete/${message.id}" method="post" class="d-inline">
+                                                        <button type="submit" class="btn btn-sm btn-danger">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        </c:forEach>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </c:if>
+                        <c:if test="${empty sentMessages}">
+                            <div class="alert alert-warning m-3" role="alert">
+                                Nema poruka za prikaz.
+                            </div>
+                        </c:if>
                     </div>
-                </c:if>
+                </div>
             </div>
         </div>
     </div>
 
-</body>
+    <!-- Footer koji je uvek pri dnu -->
+    <footer class="bg-light text-center text-muted py-3 mt-auto">
+        &copy; 2025 Turistički Aranžmani
+    </footer>
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        // Selektujemo sva dugmadi za prikazivanje više/da
         const toggleButtons = document.querySelectorAll(".toggle-text");
-
         toggleButtons.forEach(button => {
             button.addEventListener("click", function () {
-                const shortText = this.previousElementSibling.previousElementSibling; // Skraćeni tekst
-                const fullText = this.previousElementSibling; // Puni tekst
-
+                const shortText = this.previousElementSibling.previousElementSibling;
+                const fullText = this.previousElementSibling;
                 if (shortText.classList.contains("d-none")) {
-                    // Ako je skraćeni tekst skriven, prikazujemo puni tekst
                     shortText.classList.remove("d-none");
                     fullText.classList.add("d-none");
-                    this.textContent = "Prikaži više"; // Tekst dugmeta postavljamo na "Prikaži više"
+                    this.textContent = "Prikaži više";
                 } else {
-                    // Ako je skraćeni tekst prikazan, skrivanje skraćenog i prikazivanje punog
                     shortText.classList.add("d-none");
                     fullText.classList.remove("d-none");
-                    this.textContent = "Prikaži manje"; // Tekst dugmeta postavljamo na "Prikaži manje"
+                    this.textContent = "Prikaži manje";
                 }
             });
         });
     });
 </script>
 
-
+</body>
 </html>

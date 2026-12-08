@@ -10,6 +10,8 @@ import jakarta.persistence.Table;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 
 /**
  * The persistent class for the categories database table.
@@ -33,6 +35,7 @@ public class Category implements Serializable {
 	private String imageUrl;
 
 	//bi-directional many-to-one association to Tourpackage
+	@JsonIgnore
 	@OneToMany(mappedBy="category")
 	private List<Tourpackage> tourpackages;
 

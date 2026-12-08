@@ -12,16 +12,18 @@ import model.User;
 
 public interface TourPackageRepository extends JpaRepository<Tourpackage, Integer> {
 
-	List<Tourpackage> findByCategoryId(Long categoryId);
+	List<Tourpackage> findByCategoryIdAndIsDeleted(Long categoryId, Integer del);
 
 	Tourpackage findById(Long destinationId);
 	
-	@Query("SELECT t from Tourpackage t where t.isDeleted = 0 and t.category =:cat")
+	@Query("SELECT t from Tourpackage t where t.isDeleted = -1 and t.category =:cat")
 	List<Tourpackage> findTourpackagesByCategory(Category cat);
 	
-	@Query("SELECT t from Tourpackage t where t.isDeleted = 0 order by t.category.name")
+	@Query("SELECT t from Tourpackage t where t.isDeleted =:del order by t.category.name")
+	List<Tourpackage> findByCategoryAndIsDeleted(Integer del);
+
+	List<Tourpackage> findByCategoryId(Long categoryId);
+
+	@Query("SELECT t from Tourpackage t where t.isDeleted = -1")
 	List<Tourpackage> findAllOrderByCategory();
-	
-	//@Query("SELECT tp, tpi FROM TourPackage tp LEFT JOIN TourPackageImage tpi ON tp.id = tpi.tourPackageId WHERE tp.isDeleted = false AND (tpi.isDeleted = false OR tpi IS NULL)")
-	//List<Object[]> findAllTourPackagesWithImages();
 }

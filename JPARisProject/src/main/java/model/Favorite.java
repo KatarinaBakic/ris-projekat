@@ -9,6 +9,9 @@ import jakarta.persistence.Id;
 
 import java.sql.Timestamp;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+
 
 /**
  * The persistent class for the favorites database table.
@@ -27,18 +30,21 @@ public class Favorite implements Serializable {
 
 	private Timestamp addedAt;
 
+	@Column(name="isDeleted")
 	private int isDeleted;
 
 	//bi-directional many-to-one association to Tourpackage
 	@ManyToOne
 	@JoinColumn(name="tourPackageId")
+	@JsonIgnore
 	private Tourpackage tourpackage;
 
 	//bi-directional many-to-one association to User
 	@ManyToOne
 	@JoinColumn(name="userId")
+	@JsonIgnore
 	private User user;
-
+	
 	public Favorite() {
 	}
 

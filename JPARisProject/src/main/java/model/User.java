@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 import java.sql.Timestamp;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 
 /**
  * The persistent class for the users database table.
@@ -37,30 +39,37 @@ public class User implements Serializable {
 	private String lastName;
 
 	//bi-directional many-to-one association to Favorite
+	@JsonIgnore
 	@OneToMany(mappedBy="user")
 	private List<Favorite> favorites;
 
 	//bi-directional many-to-one association to Friend
+	@JsonIgnore
 	@OneToMany(mappedBy="user1")
 	private List<Friend> friends1;
 
 	//bi-directional many-to-one association to Friend
+	@JsonIgnore
 	@OneToMany(mappedBy="user2")
 	private List<Friend> friends2;
 
 	//bi-directional many-to-one association to Message
+	@JsonIgnore
 	@OneToMany(mappedBy="user1")
 	private List<Message> messages1;
 
 	//bi-directional many-to-one association to Message
+	@JsonIgnore
 	@OneToMany(mappedBy="user2")
 	private List<Message> messages2;
 
 	//bi-directional many-to-one association to Packagereview
+	@JsonIgnore
 	@OneToMany(mappedBy="user")
 	private List<Packagereview> packagereviews;
 
 	//bi-directional many-to-one association to Tourpackage
+	@JsonIgnore
 	@OneToMany(mappedBy="user")
 	private List<Tourpackage> tourpackages;
 
